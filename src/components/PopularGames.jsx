@@ -4,7 +4,7 @@ import GameCard from "./GameCard";
 const PopularGames = ({ games }) => {
   const popular = games
     .sort((a, b) => parseFloat(b.ratings) - parseFloat(a.ratings))
-    .slice(0, 3);
+    .slice(0, 4);
 
   return (
     <section className="popular-games-section">

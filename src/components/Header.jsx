@@ -1,6 +1,6 @@
-import React, { useContext, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { AuthContext } from "../providers/Context";
+import React, { useContext, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { AuthContext } from '../providers/Context';
 import logo from "/logo.png";
 
 const Header = () => {
@@ -14,14 +14,16 @@ const Header = () => {
   const navLinks = (
     <>
       <li>
-        <NavLink to="/" onClick={() => setIsMenuOpen(false)}>
-          Home
-        </NavLink>
+        <NavLink to="/" onClick={() => setIsMenuOpen(false)}>Home</NavLink>
       </li>
       <li>
-        <NavLink to="/all-games" onClick={() => setIsMenuOpen(false)}>
-          All Games
-        </NavLink>
+        <NavLink to="/all-games" onClick={() => setIsMenuOpen(false)}>All Games</NavLink>
+      </li>
+      <li>
+        <NavLink to="/about-us" onClick={() => setIsMenuOpen(false)}>About Us</NavLink>
+      </li>
+      <li>
+        <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>Contact</NavLink>
       </li>
     </>
   );
@@ -30,11 +32,10 @@ const Header = () => {
     <header className="navbar">
       <div className="navbar-container">
         <div className="navbar-start">
-          <Link to="/" className="logo">
-            <img src={logo} alt="" />
-          </Link>
+          <Link to="/" className="logo"> <img src={logo} alt="" /></Link>
         </div>
 
+        {/* Desktop Menu */}
         <div className="navbar-center-desktop">
           <ul className="nav-links">{navLinks}</ul>
         </div>
@@ -43,70 +44,29 @@ const Header = () => {
           {user ? (
             <div className="profile-dropdown">
               <label tabIndex={0} className="profile-avatar">
-                <img
-                  src={
-                    user.photoURL
-                      ? user.photoURL
-                      : "https://avatars.githubusercontent.com/u/143309391?v=4"
-                  }
-                  alt="User"
-                />
+                <img src={user.photoURL || 'https://i.ibb.co/L1b1sds/default-avatar-profile-icon-vector-social-media-user-photo-183-0.jpg'} alt="User" />
               </label>
               <ul tabIndex={0} className="dropdown-content">
-                <li>
-                  <Link to="/my-profile">My Profile</Link>
-                </li>
-                <li>
-                  <button onClick={handleLogOut}>Logout</button>
-                </li>
+                <li><Link to="/my-profile">My Profile</Link></li>
+                <li><button onClick={handleLogOut}>Logout</button></li>
               </ul>
             </div>
           ) : (
-            <Link to="/login" className="btn btn-primary">
-              Login
-            </Link>
+            <Link to="/login" className="btn btn-primary">Login</Link>
           )}
 
-          <button
-            className="hamburger-btn"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
+          <button className="hamburger-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="hamburger-icon"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="hamburger-icon"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="hamburger-icon"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                />
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="hamburger-icon"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
             )}
           </button>
         </div>
       </div>
 
-      <div className={`navbar-mobile-menu ${isMenuOpen ? "open" : ""}`}>
+      {/* Mobile Menu */}
+      <div className={`navbar-mobile-menu ${isMenuOpen ? 'open' : ''}`}>
         <ul className="nav-links-mobile">{navLinks}</ul>
       </div>
     </header>

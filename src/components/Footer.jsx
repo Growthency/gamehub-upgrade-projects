@@ -1,10 +1,24 @@
-import React from "react";
-import { Link } from "react-router-dom";
-
+import React from 'react';
+import { Link } from 'react-router-dom';
+import logo from "/logo.png";
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-container">
+     
+        <aside>
+          <Link to="/" className="logo" style={{ fontSize: '2rem', marginBottom: '1rem', display: 'block' }}>
+            <img src={logo} alt="" />
+          </Link>
+          <p style={{ color: '#a0a0a0', fontSize: '0.9rem' }}>
+            The ultimate destination for game enthusiasts. Discover, review, and enjoy.
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{ color: '#f9a826', fontWeight: 'bold' }}>Facebook</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ color: '#f9a826', fontWeight: 'bold' }}>LinkedIn</a>
+          </div>
+        </aside>
+
         <nav>
           <h3>Services</h3>
           <Link to="/">Branding</Link>
@@ -14,8 +28,8 @@ const Footer = () => {
         </nav>
         <nav>
           <h3>Company</h3>
-          <Link to="/">About us</Link>
-          <Link to="/">Contact</Link>
+          <Link to="/about-us">About us</Link>
+          <Link to="/contact">Contact</Link>
           <Link to="/">Jobs</Link>
           <Link to="/">Press kit</Link>
         </nav>
@@ -27,9 +41,7 @@ const Footer = () => {
         </nav>
       </div>
       <div className="footer-bottom">
-        <p>
-          Copyright © {new Date().getFullYear()} - All right reserved by Gamehub
-        </p>
+        <p>Copyright © {new Date().getFullYear()} - All right reserved by GameHub</p>
       </div>
     </footer>
   );

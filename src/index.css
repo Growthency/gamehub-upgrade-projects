@@ -124,17 +124,20 @@ ul {
 
 .navbar {
   background-color: #2a2a4e;
-  padding: 1rem 1.5rem;
+  padding: 1rem 0;
+
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
 }
 
 .navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1400px;
+  width: 90%; 
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -291,10 +294,10 @@ ul {
 }
 
 .footer-container {
-  max-width: 1400px;
+  max-width: var(--container-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.5fr 1fr 1fr 1fr; 
   gap: 2rem;
   margin-bottom: 2rem;
 }
@@ -412,19 +415,40 @@ ul {
   background-color: #f9a826;
 }
 
+/* Homepage: Popular Games Grid - Updated to 4 Columns */
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr); /* 4 columns requirement */
   gap: 1.5rem;
 }
 
 .game-card {
-  background-color: #2a2a4e;
+  background-color: var(--surface-color); /* Hex: #2a2a4e */
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
+  height: 100%; /* Similar height requirement */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .game-card figure {
@@ -746,7 +770,7 @@ ul {
   }
 
   .footer-container {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; 
   }
 }
 
@@ -800,5 +824,8 @@ ul {
 
   .slide-content {
     max-width: 100%;
+  }
+  .footer-container {
+    grid-template-columns: 1fr; 
   }
 }

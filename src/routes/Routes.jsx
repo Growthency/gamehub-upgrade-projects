@@ -1,40 +1,46 @@
-import { createBrowserRouter } from "react-router-dom";
-import MainLayout from "../layout/MainLayout";
-import Home from "../pages/Home";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
-import ErrorPage404 from "../pages/ErrorPage404";
-import GameDetails from "../pages/GameDetails";
-import PrivateRoute from "./PrivateRoute";
-import AllGames from "../pages/AllGames";
-import MyProfile from "../pages/MyProfile";
-import UpdateProfile from "../pages/UpdateProfile";
-import ForgotPassword from "../pages/ForgotPassword";
+import { createBrowserRouter } from 'react-router-dom';
+import MainLayout from '../layout/MainLayout';
+import Home from '../pages/Home';
+import Login from '../pages/Login';
+import Register from '../pages/Register';
+import ErrorPage404 from '../pages/ErrorPage404';
+import GameDetails from '../pages/GameDetails';
+import PrivateRoute from './PrivateRoute';
+import AllGames from '../pages/AllGames';
+import MyProfile from '../pages/MyProfile';
+import UpdateProfile from '../pages/UpdateProfile';
+import ForgotPassword from '../pages/ForgotPassword';
+import AboutUs from '../pages/AboutUs';
+import Contact from '../pages/Contact';
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <MainLayout />,
     errorElement: <ErrorPage404 />,
     children: [
       {
-        path: "/",
+        path: '/',
         element: <Home />,
       },
       {
-        path: "/all-games",
+        path: '/all-games',
         element: <AllGames />,
       },
       {
-        path: "/game/:id",
-        element: (
-          <PrivateRoute>
-            <GameDetails />
-          </PrivateRoute>
-        ),
+        path: '/about-us',
+        element: <AboutUs />,
       },
       {
-        path: "/my-profile",
+        path: '/contact',
+        element: <Contact />,
+      },
+      {
+        path: '/game/:id', // এখন এটি Public (লগইন লাগবে না)
+        element: <GameDetails />, 
+      },
+      {
+        path: '/my-profile',
         element: (
           <PrivateRoute>
             <MyProfile />
@@ -42,7 +48,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/update-profile",
+        path: '/update-profile',
         element: (
           <PrivateRoute>
             <UpdateProfile />
@@ -50,15 +56,15 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/login",
+        path: '/login',
         element: <Login />,
       },
       {
-        path: "/register",
+        path: '/register',
         element: <Register />,
       },
       {
-        path: "/forgot-password",
+        path: '/forgot-password',
         element: <ForgotPassword />,
       },
     ],
